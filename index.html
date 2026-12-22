@@ -17,7 +17,6 @@
 
 
 <body>
-    <script src="code.js" async></script>
 
     <h1>Drop a message!</h1>
 
@@ -26,59 +25,56 @@
     <p id="hint" hidden>tap the tree where you want your gift!</p>
 
     <dialog id="writeBox">
-    <form id="form">
-        <h2>Send me a message!</h2>
+        <form id="form">
+            <h2>Send me a message!</h2>
 
-        <p>Pick a gift:</p>
+            <p>Pick a gift:</p>
 
-        <div id="picker">
-            <label>
-                <input type="radio" name="gift" value="Assets/GiftBlue.svg" checked>
-                <img src="Assets/GiftBlue.svg" alt="Blue Gift">
-            </label>
+            <div id="picker">
+                <label>
+                    <input type="radio" name="gift" value="Assets/GiftBlue.svg" checked>
+                    <img src="Assets/GiftBlue.svg" alt="Blue Gift">
+                </label>
 
-            <label>
-                <input type="radio" name="gift" value="Assets/GiftYellow.svg">
-                <img src="Assets/GiftYellow.svg" alt="Yellow Gift">
-            </label>
+                <label>
+                    <input type="radio" name="gift" value="Assets/GiftYellow.svg">
+                    <img src="Assets/GiftYellow.svg" alt="Yellow Gift">
+                </label>
 
-            <label>
-                <input type="radio" name="gift" value="Assets/Whale.svg">
-                <img src="Assets/Whale.svg" alt="Whale">
-            </label>
-        </div>
+                <label>
+                    <input type="radio" name="gift" value="Assets/Whale.svg">
+                    <img src="Assets/Whale.svg" alt="Whale">
+                </label>
+            </div>
 
-        <label for="nameInput">Who r u</label>
-        <input id="nameInput" type="text" maxlength="30" required>
+            <label for="nameInput">Who r u</label>
+            <input id="nameInput" type="text" maxlength="30" required>
 
-        <label for="messageInput">Ur message?</label>
-        <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
+            <label for="messageInput">Ur message?</label>
+            <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
 
-        <button type="submit">Send</button>
-        <button type="button" id="formCancel">Cancel</button>
-    </form>
-</dialog>
-
-<dialog id="readBox">
-    <img id="readGift" alt="" width="80">
-    <p id="readMessage"></p>
-    <p id="readName" class="note"></p>
-    <button id="closeButton" type="button" class="outline">Close</button>
-</dialog>
-
-    <div class="Christmass3">
-        <img id="3img" src="Assets/Tree.svg" alt="Christmas3">
-    </div>
-
-    <button id="HangButton">Leave me a message!</button>
-    <button id="cancelButton" hidden>cancel</button>
-
+            <button type="submit">Send</button>
+            <button type="button" id="formCancel">Cancel</button>
+        </form>
     </dialog>
 
+    <dialog id="readBox">
+        <img id="readGift" alt="" width="80">
+        <p id="readMessage"></p>
+        <p id="readName" class="note"></p>
+        <button id="closeButton" type="button" class="outline">Close</button>
+    </dialog>
 
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-    <script src="script.js"></script>
+    <div class="Christmass3" id="tree">
+        <img id="3img" src="Assets/Tree.svg" alt="Christmas3">
+        </div>
+
+        <button id="HangButton">Leave me a message!</button>
+        <button id="cancelButton" hidden>Cancel</button>
+
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+        <script src="script.js"></script>
 
 </body>
 

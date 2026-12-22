@@ -1,72 +1,215 @@
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    flex-direction: column;
-
-    background-color: gray;
-
-    font-family: "Comic Neue";
+    margin: 0;
+    padding: 30px 15px;
+    text-align: center;
+    font-family: "Comic Neue", cursive;
+    background: #f5f0e8;
+    color: #333;
 }
 
 h1 {
-    font-weight: 10000;
-    font-size: 80px;
+    margin-bottom: 5px;
 }
 
-p {
-    margin: 10px;
-    font-size: 50px;
+#count {
+    margin-top: 5px;
 }
+
+#hint {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* Christmas Tree */
 
 .Christmass3 {
-    background-color: blanchedalmond;
-    border-radius: 50px;
-
-    margin-top: 50px;
-    margin-bottom: 50px;
+    position: relative;
+    display: block;
+    width: min(90vw, 500px);
+    margin: 30px auto;
 }
+
+#treeImage {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+}
+
+
+#tree {
+    position: relative;
+    display: block;
+    width: min(90vw, 500px);
+    margin: 30px auto;
+}
+
+#tree > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+}
+
+/* Gifts */
+
+.gift {
+    position: absolute;
+    width: 50px !important;
+    height: 50px !important;
+    
+    max-width: 50px;
+    max-height: 50px;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    z-index: 2;
+    transition: transform 0.2s;
+}
+
+/* Placing Mode */
+
+#tree.placing {
+    cursor: crosshair;
+}
+
+#tree.placing #treeImage {
+    cursor: crosshair;
+}
+
+/* Buttons */
 
 button {
-    font-size: 50px;
-}
-
-
-/* pickr */
-
-#picker {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-
-    border-radius: 50px;
-}
-
-#picker input {
-    position: absolute;
-    opacity: 0;
-
-    border-radius: 50px;
-}
-
-#picker img {
-    width: 300px;
-    height: 300px;
-    padding: 4px;
-    object-fit: contain;
-    border: 3px solid transparent;
-    border-radius: 12px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #c0392b;
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
     cursor: pointer;
 }
 
-#picker input:checked + img {
-    border-color: cadetblue;
-    background: #e5f3e9;
-
-    border-radius: 50px;
+button:hover {
+    opacity: 0.85;
 }
 
-#OkButton {
-    background-color: whitesmoke;
+button.outline {
+    background: transparent;
+    border: 1px solid #c0392b;
+    color: #c0392b;
 }
+
+/* Dialogs */
+
+dialog {
+    width: min(90%, 400px);
+    border: none;
+    border-radius: 15px;
+    padding: 25px;
+    font-family: "Comic Neue", cursive;
+    text-align: center;
+    background: #fffdf8;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+dialog input[type="text"],
+dialog textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+/* Gift Picker */
+
+#picker {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+#picker label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+#picker img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+#picker input {
+    accent-color: #c0392b;
+}
+
+/* Form Buttons */
+
+.formButtons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.note {
+    color: #777;
+    font-style: italic;
+}
+
+// Submit message
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const picture = form.querySelector(
+        'input[name="gift"]:checked'
+    ).value;
+
+    const gift = {
+        name: nameInput.value.trim(),
+        message: messageInput.value.trim(),
+        picture: picture,
+        x: tapX,
+        y: tapY
+    };
+
+    // Close immediately
+    writeBox.close();
+
+    notebook.push(gift, function (error) {
+        if (error) {
+            console.error("Firebase error:", error);
+            alert("Failed to send message.");
+            return;
+        }
+
+        nameInput.value = "";
+        messageInput.value = "";
+    });
+});
+
+
+// Cancel button
+formCancel.addEventListener("click", function (event) {
+    event.preventDefault();
+    writeBox.close();
+});
