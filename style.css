@@ -14,10 +14,12 @@ body {
 
 h1 {
     margin-bottom: 5px;
+    font-size: 100px;
 }
 
 #count {
     margin-top: 5px;
+    font-size: 80px;
 }
 
 #hint {
@@ -32,6 +34,8 @@ h1 {
     display: block;
     width: min(90vw, 500px);
     margin: 30px auto;
+
+    scale: 1;
 }
 
 #treeImage {
@@ -60,16 +64,18 @@ h1 {
 
 .gift {
     position: absolute;
-    width: 50px !important;
-    height: 50px !important;
     
-    max-width: 50px;
-    max-height: 50px;
+    max-width: 100px;
+    max-height: 100px;
     object-fit: contain;
     transform: translate(-50%, -50%);
     cursor: pointer;
     z-index: 2;
-    transition: transform 0.2s;
+    transition: 0.2s;
+}
+
+.gift:hover {
+    scale: 2;
 }
 
 /* Placing Mode */
@@ -176,40 +182,3 @@ dialog textarea {
     font-style: italic;
 }
 
-// Submit message
-form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const picture = form.querySelector(
-        'input[name="gift"]:checked'
-    ).value;
-
-    const gift = {
-        name: nameInput.value.trim(),
-        message: messageInput.value.trim(),
-        picture: picture,
-        x: tapX,
-        y: tapY
-    };
-
-    // Close immediately
-    writeBox.close();
-
-    notebook.push(gift, function (error) {
-        if (error) {
-            console.error("Firebase error:", error);
-            alert("Failed to send message.");
-            return;
-        }
-
-        nameInput.value = "";
-        messageInput.value = "";
-    });
-});
-
-
-// Cancel button
-formCancel.addEventListener("click", function (event) {
-    event.preventDefault();
-    writeBox.close();
-});
