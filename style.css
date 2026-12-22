@@ -1,0 +1,17 @@
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+
+    background-color: whitesmoke;
+}
+
+.Christmass3 {
+    background-color: blanchedalmond;
+    border-radius: 50px;
+
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
