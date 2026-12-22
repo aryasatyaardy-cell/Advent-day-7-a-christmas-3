@@ -5,7 +5,19 @@ body {
 
     flex-direction: column;
 
-    background-color: whitesmoke;
+    background-color: gray;
+
+    font-family: "Comic Neue";
+}
+
+h1 {
+    font-weight: 10000;
+    font-size: 80px;
+}
+
+p {
+    margin: 10px;
+    font-size: 50px;
 }
 
 .Christmass3 {
@@ -14,4 +26,8 @@ body {
 
     margin-top: 50px;
     margin-bottom: 50px;
+}
+
+button {
+    font-size: 50px;
 }
