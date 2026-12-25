@@ -32,6 +32,62 @@
     <button id="HangButton" class="Button">Leave me a message!</button>
     <button id="CancelButton" class="Button">Cancel</button>
 
+
+    <dialog id="writeBox">
+        <div class="WriteWindow">
+            <form id="form" class="Form">
+
+                <div id="Picker">
+                    <p>Pick a gift:</p>
+
+                    <label><input type="Radio" name="Gift" value="GiftBlue.png" checked> <img class="GiftInput"
+                            src="Assets/GiftBlue.svg" alt="GiftBlue"></label>
+                    <label><input type="Radio" name="Gift" value="GiftYellow.png" checked> <img class="GiftInput"
+                            src="Assets/GiftYellow.svg" alt="GiftYellow"></label>
+                    <label><input type="Radio" name="Gift" value="Whale.png" checked> <img class="GiftInput"
+                            src="Assets/Whale.svg" alt="Whale"></label>
+                </div>
+
+                <div class="Messages">
+
+                    <label for="nameInput">Your name</label>
+                    <input id="nameInput" type="text" maxlength="30" required>
+
+                    <label for="messageInput">Your message</label>
+                    <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
+
+                </div>
+
+
+
+                <div class="ButtonMessage">
+                    <button type="submit">hang gift on tree :D</button>
+                    <button type="button" id="formCancel" class="outline">cancel</button>
+                </div>
+
+
+                <div class="Warning">
+
+                    <p>Everyone who visits this page</p>
+                    <p>can read your message!</p>
+
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+
+    <dialog id="readBox">
+        <img id="ReadGift" alt="" width="80">
+        <p id="ReadMessage"></p>
+        <p id="ReadName" class="note"></p>
+        <button id="CloseButton" class="Button">close</button>
+    </dialog>
+
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
 </body>
 
 
