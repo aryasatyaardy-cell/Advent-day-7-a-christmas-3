@@ -23,9 +23,9 @@
         <h2 id="Counter">0 message dropped</h2>
     </div>
 
-    <p id="hint">tap the tree where you want your gift!</p>
+    <p id="Hint">tap the tree where you want your gift!</p>
 
-    <div class="Tree">
+    <div id="Tree" class="Tree">
         <img id="TreeImage" src="Assets/Tree.svg">
     </div>
 
@@ -33,9 +33,9 @@
     <button id="CancelButton" class="Button">Cancel</button>
 
 
-    <dialog id="writeBox">
+    <dialog id="WriteBox">
         <div class="WriteWindow">
-            <form id="form" class="Form">
+            <form id="Form" class="Form">
 
                 <div id="Picker">
                     <p>Pick a gift:</p>
@@ -51,10 +51,10 @@
                 <div class="Messages">
 
                     <label for="nameInput">Your name</label>
-                    <input id="nameInput" type="text" maxlength="30" required>
+                    <input id="NameInput" type="text" maxlength="30" required>
 
                     <label for="messageInput">Your message</label>
-                    <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
+                    <textarea id="MessageInput" maxlength="200" rows="4" required></textarea>
 
                 </div>
 
@@ -62,7 +62,7 @@
 
                 <div class="ButtonMessage">
                     <button type="submit">hang gift on tree :D</button>
-                    <button type="button" id="formCancel" class="outline">cancel</button>
+                    <button type="button" id="FormCancel" class="outline">cancel</button>
                 </div>
 
 
@@ -77,7 +77,7 @@
     </dialog>
 
 
-    <dialog id="readBox">
+    <dialog id="ReadBox">
         <img id="ReadGift" alt="" width="80">
         <p id="ReadMessage"></p>
         <p id="ReadName" class="note"></p>
